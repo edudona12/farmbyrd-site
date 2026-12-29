@@ -301,7 +301,9 @@ p { text-wrap: pretty; }
 /* A dark box standing on the photo's lower edge; used again in the last section. */
 .box { position: relative; background: var(--night); }
 
-.how { background: var(--paper); color: var(--night); }
+.how { display: grid; background: var(--paper); color: var(--night); }
+/* Photo and box share one grid cell, so the box always ends exactly at the photo's edge. */
+.how__photo, .how__box { grid-area: 1 / 1; }
 .how__photo { height: clamp(460px, 46vw, 1160px); }
 .how__photo img { object-position: 50% 40%; }
 .how__box {
@@ -311,7 +313,8 @@ p { text-wrap: pretty; }
   gap: 32px;
   min-height: 170px;
   width: calc(100% - 2 * var(--edge));
-  margin: -170px var(--edge) 0;
+  align-self: end;
+  margin-inline: var(--edge);
   padding: clamp(24px, 2.8vw, 68px);
   color: var(--paper);
 }
@@ -324,7 +327,7 @@ p { text-wrap: pretty; }
 .step p { max-width: 46ch; }
 
 @media (min-width: 860px) {
-  .how__box { width: 33.4vw; min-height: max(17.4vw, 180px); margin-top: calc(-1 * max(17.4vw, 180px)); }
+  .how__box { width: 33.4vw; min-height: 17.4vw; }
   .steps { grid-template-columns: 33.4vw 1fr 1fr; padding-inline: var(--edge); }
   .step { padding: clamp(24px, 2.5vw, 60px) 0 clamp(48px, 5vw, 120px) var(--edge); }
   .step:nth-child(n+2) { padding-right: 12px; }
