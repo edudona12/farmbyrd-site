@@ -27,8 +27,8 @@
     </a>
     <nav class="bar__links" data-i18n-attr="aria-label:navLabel" aria-label="Abschnitte">
       <a href="#problem" data-i18n="navProblem">Problem</a>
-      <a href="#how" data-i18n="navHow">So soll es funktionieren</a>
-      <a href="#about" data-i18n="navAbout">Über uns</a>
+      <a href="#how" data-i18n="navHow">So Soll es Funktionieren</a>
+      <a href="#about" data-i18n="navAbout">Über Uns</a>
     </nav>
     <div class="bar__tools">
       <a class="icon" href="#top" data-i18n-attr="aria-label:tipTop;data-tip:tipTop" aria-label="Nach oben" data-tip="Nach oben">
@@ -53,15 +53,6 @@
     <!-- 1 HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="frame hero__frame">
-        <svg class="perimeter" aria-hidden="true">
-          <defs>
-            <mask id="draw" maskUnits="userSpaceOnUse" x="-10" y="-10" width="200%" height="200%">
-              <rect class="perimeter__reveal" width="100%" height="100%" pathLength="1"/>
-            </mask>
-          </defs>
-          <rect class="perimeter__line" width="100%" height="100%" mask="url(#draw)"/>
-        </svg>
-
         <div class="frame__photo">
           <picture>
             <source media="(max-width: 700px)" type="image/webp" sizes="100vw"
@@ -146,25 +137,21 @@
           <p class="stat" data-count="stat3">10–14</p>
           <p data-i18n="stat3Text">Tage nach der Aussaat, in denen der größte Teil des Schadens entsteht</p>
         </div>
+        <p class="tile sources" data-i18n="sources">Quellen: Bayerisches Landesamt für Umwelt (LfU); Bayerischer Bauernverband, Umfrage 2024.</p>
       </div>
-      <p class="sources" data-i18n="sources">Quellen: Bayerisches Landesamt für Umwelt (LfU); Bayerischer Bauernverband, Umfrage 2024.</p>
     </section>
 
     <!-- 3 HOW IT WORKS -->
-    <section class="section section--light" id="how" aria-labelledby="how-title">
-      <div class="how__head">
-        <p class="label" data-i18n="howLabel">So soll es funktionieren</p>
-        <h2 class="title" id="how-title" data-i18n="howTitle">GEBAUT, UM ZU SCHÜTZEN, WAS SIE ANBAUEN.</h2>
-      </div>
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="bento">
+        <div class="tile tile--paper how__head">
+          <p class="label" data-i18n="howLabel">So soll es funktionieren</p>
+          <h2 class="title" id="how-title" data-i18n="howTitle">GEBAUT, UM ZU SCHÜTZEN, WAS SIE ANBAUEN.</h2>
+        </div>
         <div class="tile tile--photo tile--herd">
           <img src="images/herd-by-corn-1600.webp" srcset="images/herd-by-corn-800.webp 800w, images/herd-by-corn-1600.webp 1600w"
             sizes="(max-width: 860px) 100vw, 66vw" width="1600" height="1066" loading="lazy" decoding="async"
             data-i18n-attr="alt:altHerd" alt="Schwarz-weiße Rinder stehen auf einer eingezäunten Weide neben einem Maisfeld">
-          <svg class="overlay" viewBox="0 0 2000 1333" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <ellipse class="overlay__dash" cx="1200" cy="690" rx="750" ry="165"/>
-            <path d="M1200 511v28M1200 841v28M436 690h28M1936 690h28"/>
-          </svg>
         </div>
         <div class="tile tile--photo tile--cow">
           <img src="images/brown-cow-1000.webp" srcset="images/brown-cow-600.webp 600w, images/brown-cow-1000.webp 1000w"
@@ -199,7 +186,7 @@
           sizes="(max-width: 860px) 100vw, 42vw" width="1100" height="1649" loading="lazy" decoding="async"
           data-i18n-attr="alt:altValley" alt="Zwei Kühe grasen am Hang über einem Bauernhaus, dahinter grüne Hügel und Wälder im Abendlicht">
       </div>
-      <div class="about__text">
+      <div class="tile tile--forest about__text">
         <h2 class="label" id="about-title" data-i18n="aboutLabel">Über uns</h2>
         <p class="about__big" data-i18n="aboutBig">Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr damit kämpfen.</p>
         <p class="about__small" data-i18n="aboutSmall">Farmbyrd steht ganz am Anfang. Wir sprechen mit Landwirten, recherchieren, was Tiere wirklich dauerhaft fernhält, und suchen Betriebe für erste Tests.</p>
@@ -230,9 +217,6 @@
           <img src="images/vineyard-rows-2000.webp" srcset="images/vineyard-rows-900.webp 900w, images/vineyard-rows-2000.webp 2000w"
             sizes="(max-width: 700px) 250vw, 100vw" width="2000" height="1332" loading="lazy" decoding="async"
             data-i18n-attr="alt:altRows" alt="Lange grüne Rebzeilen laufen auf einen bewaldeten Hügel unter blauem Himmel zu">
-          <svg class="overlay" viewBox="0 0 2000 1332" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <path class="overlay__dash" d="M990 665V1332M1035 665L1114 1332M1075 665L1224 1332M1115 665L1334 1332M1155 665L1445 1332M945 665L866 1332M905 665L756 1332M865 665L646 1332M825 665L535 1332"/>
-          </svg>
         </div>
         <div class="join__content">
           <h2 class="title title--join" id="join-title" data-i18n="joinTitle">EIN SICHERER HOF BEGINNT HIER.</h2>
