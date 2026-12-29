@@ -1,10 +1,9 @@
 /* Fonts are self-hosted: no request ever goes to Google. */
 @font-face {
-  font-family: "Lexend Exa";
-  src: url("fonts/lexend-exa.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Playfair Display";
+  src: url("fonts/playfair-display.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
-  unicode-range: U+0-2A, U+2C-FFFF; /* all but "+", which this font draws broken at thin weights */
 }
 @font-face {
   font-family: "Inter";
@@ -27,7 +26,7 @@
   --pad: clamp(20px, 2.6vw, 44px);
   --gap: clamp(8px, .7vw, 12px);
   --bar: 56px;
-  --head: "Lexend Exa", "Inter", sans-serif;
+  --head: "Playfair Display", Georgia, serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -172,15 +171,15 @@ p { text-wrap: pretty; }
 
 .title, .statement, .hero__title {
   font-family: var(--head);
-  font-weight: 200;
-  letter-spacing: .02em;
+  font-weight: 400;
+  letter-spacing: -.02em;
   line-height: 1.16;
   text-wrap: balance;
 }
 .title { font-size: clamp(1.625rem, 3.7vw, 3.75rem); }
 
 .statement { font-size: clamp(1.5rem, 3.05vw, 3.25rem); line-height: 1.28; text-wrap: pretty; }
-.statement em { font-style: normal; font-weight: 300; color: var(--wheat); }
+.statement em { font-style: normal; color: var(--wheat); }
 
 /* ---------- Buttons ---------- */
 
@@ -255,7 +254,6 @@ p { text-wrap: pretty; }
 .hero__title {
   margin-top: 12px;
   font-size: clamp(1.75rem, 8.4vw, 7.25rem);
-  letter-spacing: 0;
   line-height: 1.06;
 }
 .hero__changing { margin-top: clamp(14px, 1.6vw, 24px); }
@@ -300,7 +298,7 @@ p { text-wrap: pretty; }
   font-size: .9375rem;
   line-height: 1.45;
 }
-.glass__number { font: 200 2.375rem/1.2 var(--head); }
+.glass__number { font: 400 2.375rem/1.2 var(--head); }
 
 @media (min-width: 560px) {
   .waitlist__row { grid-template-columns: minmax(0, 1fr) auto; }
@@ -381,8 +379,8 @@ p { text-wrap: pretty; }
   padding: var(--pad);
 }
 .stat {
-  font: 200 clamp(2rem, 13cqi, 4.5rem)/1.1 var(--head);
-  letter-spacing: -.01em;
+  font: 400 clamp(2rem, 13cqi, 4.5rem)/1.1 var(--head);
+  letter-spacing: -.02em;
   white-space: nowrap;
 }
 .stat + p { max-width: 34ch; }
@@ -420,7 +418,7 @@ p { text-wrap: pretty; }
 .step__number {
   margin-bottom: clamp(36px, 5vw, 84px);
   color: var(--umber);
-  font: 200 clamp(2.75rem, 4.4vw, 4.25rem)/1 var(--head);
+  font: 400 clamp(2.75rem, 4.4vw, 4.25rem)/1 var(--head);
 }
 .tile--step h3 { margin-bottom: 8px; font-size: 1.3125rem; font-weight: 500; line-height: 1.3; }
 
@@ -506,6 +504,9 @@ p { text-wrap: pretty; }
 }
 .legal .title { margin-bottom: clamp(32px, 5vw, 64px); text-transform: uppercase; }
 .legal li { max-width: 860px; padding-block: 20px; border-top: 1px solid var(--line); }
+
+/* Full-height digits: this font's default ones dip below the line. */
+.title, .stat, .step__number, .glass__number { font-variant-numeric: lining-nums; }
 
 /* ---------- Motion ---------- */
 
