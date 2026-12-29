@@ -7,7 +7,7 @@
   <meta name="description" content="Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.">
   <meta name="theme-color" content="#333D29">
   <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/urbanist-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -21,225 +21,201 @@
 <body data-page="home">
   <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
 
-  <header class="bar">
-    <a class="bar__logo" href="#top" data-i18n-attr="aria-label:logoLabel" aria-label="Farmbyrd, zum Seitenanfang">
-      <img src="images/farmbyrd-logo.png" width="492" height="60" alt="">
-    </a>
-    <nav class="bar__links" data-i18n-attr="aria-label:navLabel" aria-label="Abschnitte">
+  <main id="main">
+
+    <!-- 1 FIRST SCREEN -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__photo">
+        <picture>
+          <source media="(max-width: 700px)" type="image/webp" sizes="100vw"
+            srcset="images/sheep-valley-portrait-600.webp 600w, images/sheep-valley-portrait-900.webp 900w">
+          <img src="images/sheep-valley-2000.webp" sizes="100vw"
+            srcset="images/sheep-valley-1200.webp 1200w, images/sheep-valley-2000.webp 2000w"
+            width="2000" height="1333" fetchpriority="high"
+            data-i18n-attr="alt:altHero"
+            alt="Schafe und Lämmer grasen auf einem grünen Hügel, dahinter ein weites Tal mit Bäumen im goldenen Dunst">
+        </picture>
+      </div>
+      <div class="top">
+        <p data-i18n="heroLabel">Physische KI für die Landwirtschaft · in Entwicklung</p>
+        <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
+          <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <h1 class="hero__title" id="hero-title">
+        <img class="hero__name" src="images/farmbyrd-wordmark.svg" width="7380" height="724" alt="Farmbyrd">
+        <span data-i18n="heroTitle">Schutz, der abhebt.</span>
+      </h1>
+    </section>
+
+    <!-- Sits at the foot of the first screen, then follows at the top. -->
+    <nav class="strip" data-i18n-attr="aria-label:navLabel" aria-label="Abschnitte">
       <a href="#problem" data-i18n="navProblem">Problem</a>
       <a href="#how" data-i18n="navHow">So Soll es Funktionieren</a>
       <a href="#about" data-i18n="navAbout">Über Uns</a>
+      <a href="#waitlist" data-i18n="waitlistButton">Auf die Warteliste</a>
     </nav>
-    <div class="bar__tools">
-      <a class="icon" href="#top" data-i18n-attr="aria-label:tipTop;data-tip:tipTop" aria-label="Nach oben" data-tip="Nach oben">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
-      </a>
-      <a class="icon" href="https://forms.gle/LQ15MvUWDbaQoKWs9" target="_blank" rel="noopener" data-i18n-attr="aria-label:surveyLabel;data-tip:surveyButton" aria-label="Zur Umfrage (öffnet in neuem Tab)" data-tip="Zur Umfrage">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H6.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-14a1 1 0 0 0-1-1H15M9 3h6v3.5H9zM8.5 11.5h7M8.5 15.5h5"/></svg>
-      </a>
-      <a class="icon" href="#waitlist" data-i18n-attr="aria-label:waitlistButton;data-tip:waitlistButton" aria-label="Auf die Warteliste" data-tip="Auf die Warteliste">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12.5h-17zM4 6.5l8 6.5 8-6.5"/></svg>
-      </a>
-      <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
-        <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
-      </div>
-    </div>
-  </header>
 
-  <main id="main">
+    <!-- 2 INTRO + WAITLIST -->
+    <section class="intro">
+      <p class="title changing">
+        <span class="sr" data-i18n="rotForAll">Für Ackerbauern, Rinderhalter, Schafhalter und Gemischtbetriebe</span>
+        <span class="changing__fixed" aria-hidden="true"><span data-i18n="rotForBefore">Für</span> <span class="changing__box" data-words="rotForWords" aria-live="off"><span class="changing__word">Ackerbauern</span></span></span>
+      </p>
+      <div>
+        <p class="intro__text" data-i18n="heroText">Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.</p>
 
-    <!-- 1 HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="frame hero__frame">
-        <div class="frame__photo">
-          <picture>
-            <source media="(max-width: 700px)" type="image/webp" sizes="100vw"
-              srcset="images/sheep-valley-portrait-600.webp 600w, images/sheep-valley-portrait-900.webp 900w">
-            <img src="images/sheep-valley-2000.webp" sizes="100vw"
-              srcset="images/sheep-valley-1200.webp 1200w, images/sheep-valley-2000.webp 2000w"
-              width="2000" height="1333" fetchpriority="high"
-              data-i18n-attr="alt:altHero"
-              alt="Schafe und Lämmer grasen auf einem grünen Hügel, dahinter ein weites Tal mit Bäumen im goldenen Dunst">
-          </picture>
-        </div>
-
-        <div class="hero__content">
-          <p class="label" data-i18n="heroLabel">Physische KI für die Landwirtschaft · in Entwicklung</p>
-          <h1 class="hero__title" id="hero-title" data-i18n="heroTitle">SCHUTZ, DER ABHEBT.</h1>
-
-          <p class="changing hero__changing">
-            <span class="sr" data-i18n="rotForAll">Für Ackerbauern, Rinderhalter, Schafhalter und Gemischtbetriebe</span>
-            <span class="changing__fixed" aria-hidden="true"><span data-i18n="rotForBefore">Für</span> <span class="changing__box" data-words="rotForWords" aria-live="off"><span class="changing__word">Ackerbauern</span></span></span>
-          </p>
-
-          <div class="hero__row">
-            <p class="hero__text" data-i18n="heroText">Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.</p>
-
-            <!-- TODO: connect the email service. Replace action="#TODO-email-service" with its form URL
-                 (and rename the field if the service needs it). Until then main.js stops the form from sending. -->
-            <form class="waitlist" id="waitlist" action="#TODO-email-service" method="post">
-              <label for="email" data-i18n="emailLabel">E-Mail-Adresse</label>
-              <div class="waitlist__row">
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="waitlist-note">
-                <button class="btn" type="submit">
-                  <span data-i18n="waitlistButton">Auf die Warteliste</span>
-                  <svg class="btn__disc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-              <p class="waitlist__note" id="waitlist-note" data-i18n="waitlistNote">Kein Spam. Früher Zugang und ehrliche Updates, ein paar Mal im Jahr.</p>
-              <p class="waitlist__status" role="status"></p>
-            </form>
-
-            <aside class="glass">
-              <p class="glass__number">10–14</p>
-              <p data-i18n="heroCard">Tage nach der Aussaat entsteht der meiste Schaden</p>
-            </aside>
+        <!-- TODO: connect the email service. Replace action="#TODO-email-service" with its form URL
+             (and rename the field if the service needs it). Until then main.js stops the form from sending. -->
+        <form class="waitlist" id="waitlist" action="#TODO-email-service" method="post">
+          <label for="email" data-i18n="emailLabel">E-Mail-Adresse</label>
+          <div class="waitlist__row">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="waitlist-note">
+            <button class="btn" type="submit">
+              <span data-i18n="waitlistButton">Auf die Warteliste</span>
+            </button>
           </div>
-        </div>
+          <p class="waitlist__note" id="waitlist-note" data-i18n="waitlistNote">Kein Spam. Früher Zugang und ehrliche Updates, ein paar Mal im Jahr.</p>
+          <p class="waitlist__status" role="status"></p>
+        </form>
       </div>
     </section>
 
-    <!-- 2 PROBLEM -->
-    <section class="section" id="problem" aria-labelledby="problem-title">
-      <div class="bento">
-        <div class="tile tile--statement">
-          <p class="label" data-i18n="problemLabel">Das Problem</p>
-          <h2 class="statement" id="problem-title"><span data-i18n="statementBefore">DIE SAATKRÄHEN IN BAYERN HABEN SICH IN WENIGER ALS ZEHN JAHREN </span><em data-i18n="statementMark">VERDOPPELT</em><span data-i18n="statementAfter">.</span></h2>
-        </div>
-
-        <div class="tile tile--photo tile--corn">
-          <img src="images/misty-corn-1000.webp" srcset="images/misty-corn-600.webp 600w, images/misty-corn-1000.webp 1000w"
-            sizes="(max-width: 860px) 100vw, 42vw" width="1000" height="1500" loading="lazy" decoding="async"
-            data-i18n-attr="alt:altCorn" alt="Reifes Maisfeld im dichten Nebel, dahinter schemenhaft ein Strommast">
-        </div>
-
-        <div class="tile tile--photo tile--birds">
-          <img src="images/birds-over-trees-2000.webp" srcset="images/birds-over-trees-900.webp 900w, images/birds-over-trees-2000.webp 2000w"
-            sizes="100vw" width="2000" height="1494" loading="lazy" decoding="async"
+    <!-- 3 PROBLEM -->
+    <section id="problem" aria-labelledby="problem-title">
+      <div class="birds">
+        <img src="images/birds-over-trees-2000.webp" srcset="images/birds-over-trees-900.webp 900w, images/birds-over-trees-2000.webp 2000w"
+            sizes="(max-width: 860px) 200vw, 100vw" width="2000" height="1494" loading="lazy" decoding="async"
             data-i18n-attr="alt:altBirds" alt="Ein großer Schwarm dunkler Vögel kreist in der Dämmerung über kahlen Bäumen">
-          <p class="changing birds__line">
+        <div class="birds__text">
+          <p data-i18n="problemLabel">Das Problem</p>
+          <h2 class="title" id="problem-title" data-i18n="statement">Die Saatkrähen in Bayern haben sich in weniger als zehn Jahren verdoppelt.</h2>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="panel panel--forest facts__first">
+          <p class="changing damage">
             <span class="sr" data-i18n="rotDamageAll">Schäden durch Saatkrähen, Rabenkrähen, Tauben, Gänse, Füchse und Wölfe kosten Landwirte jedes Jahr Geld.</span>
             <span aria-hidden="true"><span class="changing__fixed"><span data-i18n="rotDamageBefore">Schäden durch</span> <span class="changing__box" data-words="rotDamageWords" aria-live="off"><span class="changing__word">Saatkrähen</span></span></span> <span class="changing__rest" data-i18n="rotDamageAfter">kosten Landwirte jedes Jahr Geld.</span></span>
           </p>
+          <div class="facts__pair">
+            <p class="stat" data-count="stat1">18.874</p>
+            <p data-i18n="stat1Text">Brutpaare in Bayern 2023, gegenüber 8.650 im Jahr 2014</p>
+          </div>
         </div>
-
-        <div class="tile tile--stat tile--forest">
-          <p class="stat" data-count="stat1">18.874</p>
-          <p data-i18n="stat1Text">Brutpaare in Bayern 2023, gegenüber 8.650 im Jahr 2014</p>
-        </div>
-        <div class="tile tile--stat tile--moss">
+        <div class="panel panel--moss">
           <p class="stat" data-count="stat2">657.000 €+</p>
           <p data-i18n="stat2Text">Schäden, gemeldet in einer einzigen Umfrage des Bauernverbands 2024</p>
         </div>
-        <div class="tile tile--stat tile--sand">
+        <div class="panel panel--sand">
           <p class="stat" data-count="stat3">10–14</p>
           <p data-i18n="stat3Text">Tage nach der Aussaat, in denen der größte Teil des Schadens entsteht</p>
         </div>
-        <p class="tile sources" data-i18n="sources">Quellen: Bayerisches Landesamt für Umwelt (LfU); Bayerischer Bauernverband, Umfrage 2024.</p>
       </div>
+      <p class="sources" data-i18n="sources">Quellen: Bayerisches Landesamt für Umwelt (LfU); Bayerischer Bauernverband, Umfrage 2024.</p>
     </section>
 
-    <!-- 3 HOW IT WORKS -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="bento">
-        <div class="tile tile--paper how__head">
-          <p class="label" data-i18n="howLabel">So soll es funktionieren</p>
-          <h2 class="title" id="how-title" data-i18n="howTitle">GEBAUT, UM ZU SCHÜTZEN, WAS SIE ANBAUEN.</h2>
-        </div>
-        <div class="tile tile--photo tile--herd">
-          <img src="images/herd-by-corn-1600.webp" srcset="images/herd-by-corn-800.webp 800w, images/herd-by-corn-1600.webp 1600w"
-            sizes="(max-width: 860px) 100vw, 66vw" width="1600" height="1066" loading="lazy" decoding="async"
-            data-i18n-attr="alt:altHerd" alt="Schwarz-weiße Rinder stehen auf einer eingezäunten Weide neben einem Maisfeld">
-        </div>
-        <div class="tile tile--photo tile--cow">
-          <img src="images/brown-cow-1000.webp" srcset="images/brown-cow-600.webp 600w, images/brown-cow-1000.webp 1000w"
-            sizes="(max-width: 860px) 100vw, 33vw" width="1000" height="1147" loading="lazy" decoding="async"
-            data-i18n-attr="alt:altCow" alt="Eine braune Kuh mit gelben Ohrmarken steht auf einer Wiese und schaut in die Kamera">
-        </div>
-
-        <ol class="steps">
-          <li class="tile tile--step">
-            <span class="step__number" aria-hidden="true">01</span>
-            <h3 data-i18n="step1Title">Fläche festlegen</h3>
-            <p data-i18n="step1Text">Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom lädt die Drohne zwischen den Flügen.</p>
-          </li>
-          <li class="tile tile--step">
-            <span class="step__number" aria-hidden="true">02</span>
-            <h3 data-i18n="step2Title">Nur eingreifen, wenn nötig</h3>
-            <p data-i18n="step2Text">Die Drohne startet erst, wenn Tiere kommen, und wechselt jedes Mal Töne und Flugweg, damit sich die Vögel möglichst nicht daran gewöhnen.</p>
-          </li>
-          <li class="tile tile--step">
-            <span class="step__number" aria-hidden="true">03</span>
-            <h3 data-i18n="step3Title">Sehen, was passiert ist</h3>
-            <p data-i18n="step3Text">Jeder Einsatz wird festgehalten, damit Sie wissen, wann und wo die Tiere zurückkommen.</p>
-          </li>
-        </ol>
+    <!-- 4 HOW IT WORKS -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how__photo">
+        <img src="images/misty-corn-wide-1333.webp" srcset="images/misty-corn-wide-800.webp 800w, images/misty-corn-wide-1333.webp 1333w"
+            sizes="(max-width: 860px) 130vw, 100vw" width="1333" height="1000" loading="lazy" decoding="async"
+            data-i18n-attr="alt:altCorn" alt="Reifes Maisfeld im dichten Nebel, dahinter schemenhaft ein Strommast">
       </div>
+      <div class="box how__box">
+        <p class="label" data-i18n="howLabel">So soll es funktionieren</p>
+        <h2 class="title title--small" id="how-title" data-i18n="howTitle">Gebaut, um zu schützen, was Sie anbauen.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__number" aria-hidden="true">01</span>
+          <h3 data-i18n="step1Title">Fläche festlegen</h3>
+          <p data-i18n="step1Text">Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom lädt die Drohne zwischen den Flügen.</p>
+        </li>
+        <li class="step">
+          <span class="step__number" aria-hidden="true">02</span>
+          <h3 data-i18n="step2Title">Nur eingreifen, wenn nötig</h3>
+          <p data-i18n="step2Text">Die Drohne startet erst, wenn Tiere kommen, und wechselt jedes Mal Töne und Flugweg, damit sich die Vögel möglichst nicht daran gewöhnen.</p>
+        </li>
+        <li class="step">
+          <span class="step__number" aria-hidden="true">03</span>
+          <h3 data-i18n="step3Title">Sehen, was passiert ist</h3>
+          <p data-i18n="step3Text">Jeder Einsatz wird festgehalten, damit Sie wissen, wann und wo die Tiere zurückkommen.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- 4 ABOUT -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="tile tile--photo about__photo">
+    <!-- 5 ABOUT -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="photo about__valley">
         <img src="images/farmhouse-valley-1100.webp" srcset="images/farmhouse-valley-640.webp 640w, images/farmhouse-valley-1100.webp 1100w"
-          sizes="(max-width: 860px) 100vw, 42vw" width="1100" height="1649" loading="lazy" decoding="async"
-          data-i18n-attr="alt:altValley" alt="Zwei Kühe grasen am Hang über einem Bauernhaus, dahinter grüne Hügel und Wälder im Abendlicht">
+            sizes="(max-width: 860px) 100vw, 42vw" width="1100" height="1649" loading="lazy" decoding="async"
+            data-i18n-attr="alt:altValley" alt="Zwei Kühe grasen am Hang über einem Bauernhaus, dahinter grüne Hügel und Wälder im Abendlicht">
       </div>
-      <div class="tile tile--forest about__text">
+      <div class="panel about__big">
         <h2 class="label" id="about-title" data-i18n="aboutLabel">Über uns</h2>
-        <p class="about__big" data-i18n="aboutBig">Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr damit kämpfen.</p>
-        <p class="about__small" data-i18n="aboutSmall">Farmbyrd steht ganz am Anfang. Wir sprechen mit Landwirten, recherchieren, was Tiere wirklich dauerhaft fernhält, und suchen Betriebe für erste Tests.</p>
+        <p class="title title--small" data-i18n="aboutBig">Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr damit kämpfen.</p>
+      </div>
+      <div class="photo about__cow">
+        <img src="images/brown-cow-1000.webp" srcset="images/brown-cow-600.webp 600w, images/brown-cow-1000.webp 1000w"
+            sizes="(max-width: 860px) 100vw, 34vw" width="1000" height="1147" loading="lazy" decoding="async"
+            data-i18n-attr="alt:altCow" alt="Eine braune Kuh mit gelben Ohrmarken steht auf einer Wiese und schaut in die Kamera">
+      </div>
+      <div class="panel panel--moss about__small">
+        <p data-i18n="aboutSmall">Farmbyrd steht ganz am Anfang. Wir sprechen mit Landwirten, recherchieren, was Tiere wirklich dauerhaft fernhält, und suchen Betriebe für erste Tests.</p>
       </div>
     </section>
 
-    <!-- 5 SURVEY -->
-    <section class="section survey" id="survey" aria-labelledby="survey-title">
-      <div class="tile tile--photo survey__photo">
-        <img src="images/cow-close-up-1600.webp" srcset="images/cow-close-up-800.webp 800w, images/cow-close-up-1600.webp 1600w"
-          sizes="(max-width: 860px) 130vw, 65vw" width="1600" height="1062" loading="lazy" decoding="async"
-          data-i18n-attr="alt:altCloseUp" alt="Eine schwarz-weiße Kuh schaut aus nächster Nähe in die Kamera, dahinter Kälber und ein Rind bei Sonnenuntergang">
-      </div>
-      <div class="tile tile--sand survey__text">
-        <h2 class="title" id="survey-title" data-i18n="surveyTitle">HELFEN SIE UNS MIT 3 MINUTEN.</h2>
-        <p data-i18n="surveyText">Bevor wir etwas bauen, wollen wir verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.</p>
-        <a class="btn btn--umber" href="https://forms.gle/LQ15MvUWDbaQoKWs9" target="_blank" rel="noopener">
-          <span><span data-i18n="surveyButton">Zur Umfrage</span> <span class="sr" data-i18n="newTab">(öffnet in neuem Tab)</span></span>
-          <svg class="btn__disc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- 6 TEST FARM + FINAL CTA -->
-    <section class="join" id="join" aria-labelledby="join-title">
-      <div class="frame join__frame">
-        <div class="frame__photo">
-          <img src="images/vineyard-rows-2000.webp" srcset="images/vineyard-rows-900.webp 900w, images/vineyard-rows-2000.webp 2000w"
-            sizes="(max-width: 700px) 250vw, 100vw" width="2000" height="1332" loading="lazy" decoding="async"
-            data-i18n-attr="alt:altRows" alt="Lange grüne Rebzeilen laufen auf einen bewaldeten Hügel unter blauem Himmel zu">
+    <!-- 6 SURVEY -->
+    <section class="survey" id="survey" aria-labelledby="survey-title">
+      <div class="panel panel--sand">
+        <h2 class="title" id="survey-title" data-i18n="surveyTitle">Helfen Sie uns mit 3 Minuten.</h2>
+        <div>
+          <p data-i18n="surveyText">Bevor wir etwas bauen, wollen wir verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.</p>
+          <a class="btn btn--umber" href="https://forms.gle/LQ15MvUWDbaQoKWs9" target="_blank" rel="noopener">
+            <span data-i18n="surveyButton">Zur Umfrage</span> <span class="sr" data-i18n="newTab">(öffnet in neuem Tab)</span>
+          </a>
         </div>
-        <div class="join__content">
-          <h2 class="title title--join" id="join-title" data-i18n="joinTitle">EIN SICHERER HOF BEGINNT HIER.</h2>
-          <p data-i18n="joinText">Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich als Testbetrieb melden.</p>
-          <div class="join__buttons">
-            <a class="btn" href="#waitlist">
-              <span data-i18n="waitlistButton">Auf die Warteliste</span>
-              <svg class="btn__disc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-            </a>
-            <a class="btn btn--quiet" href="mailto:eduardo.donatangelo@gmail.com?subject=Testbetrieb%20Farmbyrd" data-i18n="testFarmButton">Testbetrieb werden</a>
-          </div>
+      </div>
+      <div class="photo survey__photo">
+        <img src="images/cow-close-up-1600.webp" srcset="images/cow-close-up-800.webp 800w, images/cow-close-up-1600.webp 1600w"
+            sizes="(max-width: 860px) 130vw, 65vw" width="1600" height="1062" loading="lazy" decoding="async"
+            data-i18n-attr="alt:altCloseUp" alt="Eine schwarz-weiße Kuh schaut aus nächster Nähe in die Kamera, dahinter Kälber und ein Rind bei Sonnenuntergang">
+      </div>
+    </section>
+
+    <!-- 7 TEST FARM + FINAL CALL -->
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="join__photo">
+        <img src="images/vineyard-rows-2000.webp" srcset="images/vineyard-rows-900.webp 900w, images/vineyard-rows-2000.webp 2000w"
+            sizes="(max-width: 860px) 150vw, 100vw" width="2000" height="1332" loading="lazy" decoding="async"
+            data-i18n-attr="alt:altRows" alt="Lange grüne Rebzeilen laufen auf einen bewaldeten Hügel unter blauem Himmel zu">
+      </div>
+      <div class="box join__box">
+        <h2 class="title" id="join-title" data-i18n="joinTitle">Ein sicherer Hof beginnt hier.</h2>
+        <p data-i18n="joinText">Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich als Testbetrieb melden.</p>
+        <div class="join__buttons">
+          <a class="btn" href="#waitlist" data-i18n="waitlistButton">Auf die Warteliste</a>
+          <a class="btn btn--quiet" href="mailto:eduardo.donatangelo@gmail.com?subject=Testbetrieb%20Farmbyrd" data-i18n="testFarmButton">Testbetrieb werden</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 Farmbyrd · Heretsried, Bayern</p>
+    <p>© 2026 Farmbyrd · Heretsried, Bayern<br><span class="footer__credit">Fotos: Unsplash</span></p>
     <p class="footer__links">
       <a href="impressum.html" data-i18n="imprint">Impressum</a>
       <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
+      <a href="#top" data-i18n="tipTop">Nach oben</a>
     </p>
-    <p class="footer__credit">Fotos: Unsplash</p>
+    <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
+      <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+    </div>
   </footer>
 </body>
 </html>

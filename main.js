@@ -8,9 +8,8 @@ const translations = {
     en: 'Farmbyrd · Physical AI for agriculture · in development',
   },
 
-  // Top bar
+  // Menu
   skip: { de: 'Zum Inhalt springen', en: 'Skip to content' },
-  logoLabel: { de: 'Farmbyrd, zum Seitenanfang', en: 'Farmbyrd, to the top of the page' },
   logoHomeLabel: { de: 'Farmbyrd, zur Startseite', en: 'Farmbyrd, to the home page' },
   navLabel: { de: 'Abschnitte', en: 'Sections' },
   navProblem: { de: 'Problem', en: 'Problem' },
@@ -25,7 +24,7 @@ const translations = {
     de: 'Physische KI für die Landwirtschaft · in Entwicklung',
     en: 'Physical AI for agriculture · in development',
   },
-  heroTitle: { de: 'SCHUTZ, DER ABHEBT.', en: 'PROTECTION TAKES FLIGHT.' },
+  heroTitle: { de: 'Schutz, der abhebt.', en: 'Protection takes flight.' },
   rotForBefore: { de: 'Für', en: 'For' },
   rotForWords: {
     de: ['Ackerbauern', 'Rinderhalter', 'Schafhalter', 'Gemischtbetriebe'],
@@ -50,19 +49,13 @@ const translations = {
     de: 'Die Warteliste ist noch nicht freigeschaltet. Ihre Adresse wurde nicht gespeichert.',
     en: 'The waitlist is not open yet. Your address was not saved.',
   },
-  heroCard: {
-    de: 'Tage nach der Aussaat entsteht der meiste Schaden',
-    en: 'days after sowing, when most damage happens',
-  },
 
   // 2 Problem
   problemLabel: { de: 'Das Problem', en: 'The problem' },
-  statementBefore: {
-    de: 'DIE SAATKRÄHEN IN BAYERN HABEN SICH IN WENIGER ALS ZEHN JAHREN ',
-    en: 'ROOKS IN BAVARIA HAVE ',
+  statement: {
+    de: 'Die Saatkrähen in Bayern haben sich in weniger als zehn Jahren verdoppelt.',
+    en: 'Rooks in Bavaria have doubled in under ten years.',
   },
-  statementMark: { de: 'VERDOPPELT', en: 'DOUBLED' },
-  statementAfter: { de: '.', en: ' IN UNDER TEN YEARS.' },
   rotDamageBefore: { de: 'Schäden durch', en: 'Damage from' },
   rotDamageWords: {
     de: ['Saatkrähen', 'Rabenkrähen', 'Tauben', 'Gänse', 'Füchse', 'Wölfe'],
@@ -95,7 +88,7 @@ const translations = {
 
   // 3 How it works
   howLabel: { de: 'So soll es funktionieren', en: 'How it is designed to work' },
-  howTitle: { de: 'GEBAUT, UM ZU SCHÜTZEN, WAS SIE ANBAUEN.', en: 'BUILT TO GUARD WHAT YOU GROW.' },
+  howTitle: { de: 'Gebaut, um zu schützen, was Sie anbauen.', en: 'Built to guard what you grow.' },
   step1Title: { de: 'Fläche festlegen', en: 'Set your area' },
   step1Text: {
     de: 'Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom lädt die Drohne zwischen den Flügen.',
@@ -124,16 +117,15 @@ const translations = {
   },
 
   // 5 Survey
-  surveyTitle: { de: 'HELFEN SIE UNS MIT 3 MINUTEN.', en: 'GIVE US 3 MINUTES.' },
+  surveyTitle: { de: 'Helfen Sie uns mit 3 Minuten.', en: 'Give us 3 minutes.' },
   surveyText: {
     de: 'Bevor wir etwas bauen, wollen wir verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.',
     en: 'Before we build anything, we want to understand how big the problem really is. The survey is anonymous (in German).',
   },
   surveyButton: { de: 'Zur Umfrage', en: 'Take the survey' },
-  surveyLabel: { de: 'Zur Umfrage (öffnet in neuem Tab)', en: 'Take the survey (opens in a new tab)' },
 
   // 6 Test farm + final call
-  joinTitle: { de: 'EIN SICHERER HOF BEGINNT HIER.', en: 'A SAFER FARM STARTS HERE.' },
+  joinTitle: { de: 'Ein sicherer Hof beginnt hier.', en: 'A safer farm starts here.' },
   joinText: {
     de: 'Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich als Testbetrieb melden.',
     en: 'Early access and news as the drone takes shape. Farms near Augsburg can apply to be a test farm.',
@@ -156,10 +148,6 @@ const translations = {
   altBirds: {
     de: 'Ein großer Schwarm dunkler Vögel kreist in der Dämmerung über kahlen Bäumen',
     en: 'A large flock of dark birds circles over bare trees at dusk',
-  },
-  altHerd: {
-    de: 'Schwarz-weiße Rinder stehen auf einer eingezäunten Weide neben einem Maisfeld',
-    en: 'Black and white cattle stand in a fenced pasture beside a corn field',
   },
   altCow: {
     de: 'Eine braune Kuh mit gelben Ohrmarken steht auf einer Wiese und schaut in die Kamera',

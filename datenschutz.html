@@ -6,7 +6,7 @@
   <title>Datenschutz · Farmbyrd</title>
   <meta name="theme-color" content="#333D29">
   <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/urbanist-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -18,23 +18,22 @@
 <body data-page="privacy">
   <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
 
-  <header class="bar">
-    <a class="bar__logo" href="index.html" data-i18n-attr="aria-label:logoHomeLabel" aria-label="Farmbyrd, zur Startseite">
-      <img src="images/farmbyrd-logo.png" width="492" height="60" alt="">
+  <header class="top top--page" id="top">
+    <a class="top__home" href="index.html" data-i18n-attr="aria-label:logoHomeLabel" aria-label="Farmbyrd, zur Startseite">
+      <img src="images/farmbyrd-wordmark.svg" width="7380" height="724" alt="">
     </a>
-    <nav class="bar__links" data-i18n-attr="aria-label:navLabel" aria-label="Abschnitte">
-      <a href="index.html#problem" data-i18n="navProblem">Problem</a>
-      <a href="index.html#how" data-i18n="navHow">So Soll es Funktionieren</a>
-      <a href="index.html#about" data-i18n="navAbout">Über Uns</a>
-    </nav>
-    <div class="bar__tools">
-      <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
-        <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
-      </div>
+    <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
+      <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
     </div>
   </header>
+  <nav class="strip" data-i18n-attr="aria-label:navLabel" aria-label="Abschnitte">
+    <a href="index.html#problem" data-i18n="navProblem">Problem</a>
+    <a href="index.html#how" data-i18n="navHow">So Soll es Funktionieren</a>
+    <a href="index.html#about" data-i18n="navAbout">Über Uns</a>
+    <a href="index.html#waitlist" data-i18n="waitlistButton">Auf die Warteliste</a>
+  </nav>
 
   <!-- TODO: replace every placeholder below (texts are in main.js) with reviewed legal text. -->
   <main class="legal" id="main">
@@ -51,12 +50,17 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 Farmbyrd · Heretsried, Bayern</p>
+    <p>© 2026 Farmbyrd · Heretsried, Bayern<br><span class="footer__credit">Fotos: Unsplash</span></p>
     <p class="footer__links">
       <a href="impressum.html" data-i18n="imprint">Impressum</a>
       <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
+      <a href="#top" data-i18n="tipTop">Nach oben</a>
     </p>
-    <p class="footer__credit">Fotos: Unsplash</p>
+    <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
+      <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+    </div>
   </footer>
 </body>
 </html>
