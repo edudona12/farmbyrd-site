@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum · Farmbyrd</title>
+  <meta name="theme-color" content="#333D29">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preload" href="fonts/lexend-exa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+
+  <!-- TODO: Cloudflare Web Analytics (cookie-free). Insert the site token, then uncomment.
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TODO"}'></script>
+  -->
+</head>
+<body data-page="imprint">
+  <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+
+  <header class="bar">
+    <a class="bar__logo" href="index.html" data-i18n-attr="aria-label:logoHomeLabel" aria-label="Farmbyrd, zur Startseite">
+      <img src="images/farmbyrd-logo.png" width="492" height="60" alt="">
+    </a>
+    <nav class="bar__links" data-i18n-attr="aria-label:navLabel" aria-label="Abschnitte">
+      <a href="index.html#problem" data-i18n="navProblem">Problem</a>
+      <a href="index.html#how" data-i18n="navHow">So soll es funktionieren</a>
+      <a href="index.html#about" data-i18n="navAbout">Über uns</a>
+    </nav>
+    <div class="bar__tools">
+      <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
+        <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TODO: replace every placeholder below (texts are in main.js) with reviewed legal text. -->
+  <main class="legal" id="main">
+    <h1 class="title" data-i18n="imprint">Impressum</h1>
+    <ul>
+      <li data-i18n="imprintProvider">[TODO: Anbieter – Name, Rechtsform, Anschrift]</li>
+      <li data-i18n="imprintContact">[TODO: Kontakt – E-Mail, Telefon]</li>
+      <li data-i18n="imprintRepresentatives">[TODO: Vertretungsberechtigte Personen]</li>
+      <li data-i18n="imprintRegister">[TODO: Registereintrag und Umsatzsteuer-ID, falls vorhanden]</li>
+      <li data-i18n="imprintContent">[TODO: Verantwortlich für den Inhalt]</li>
+    </ul>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Farmbyrd · Heretsried, Bayern</p>
+    <p class="footer__links">
+      <a href="impressum.html" data-i18n="imprint">Impressum</a>
+      <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>
+    </p>
+    <p class="footer__credit">Fotos: Unsplash</p>
+  </footer>
+</body>
+</html>
