@@ -69,17 +69,20 @@
       <div>
         <p class="intro__text" data-i18n="heroText">Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.</p>
 
-        <!-- TODO: connect the email service. Replace action="#TODO-email-service" with its form URL
-             (and rename the field if the service needs it). Until then main.js stops the form from sending. -->
-        <form class="waitlist" id="waitlist" action="#TODO-email-service" method="post">
+        <!-- Sends to the Brevo form "Warteliste" (double opt-in). main.js sends it and shows the answer here.
+             No Brevo script, style or font is loaded. EMAIL and email_address_check are Brevo's field names. -->
+        <form class="waitlist" id="waitlist" action="https://1e5c28a3.sibforms.com/serve/MUIFAIiVgCrwap9Jwqm3zBiBhxVQ-5TerFE6VGWJWjLr9UUoP0u0k7E-uiQ6e55ZF7FUQWqdQ_fF3w_y9rwL2WlQs5DBuj9u6lwle4jIHbJXC0UU0o8JphtGQgnJw2SODS8FImi5-7jxqVZRi2pwLeKACGyUUAsAOV1IQg5z_cDYBT0bQYa2f1a823b8eoM2m2fQ6f2cJ9EK9ANTBw==" method="post">
           <label for="email" data-i18n="emailLabel">E-Mail-Adresse</label>
           <div class="waitlist__row">
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="waitlist-note">
+            <input id="email" name="EMAIL" type="email" autocomplete="email" inputmode="email" required aria-describedby="waitlist-note">
             <button class="btn" type="submit">
               <span data-i18n="waitlistButton">Auf die Warteliste</span>
             </button>
           </div>
+          <!-- Trap for robots: people never see it, and it must stay empty. -->
+          <input class="sr" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="waitlist__note" id="waitlist-note" data-i18n="waitlistNote">Kein Spam. Früher Zugang und ehrliche Updates, ein paar Mal im Jahr.</p>
+          <p class="waitlist__note"><span data-i18n="waitlistPrivacy">Wie wir mit Ihrer Adresse umgehen:</span> <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a></p>
           <p class="waitlist__status" role="status"></p>
         </form>
       </div>

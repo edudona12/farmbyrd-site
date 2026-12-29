@@ -218,7 +218,7 @@ p { text-wrap: pretty; }
 .waitlist { max-width: 600px; scroll-margin-top: 28svh; }
 .waitlist label { display: block; margin-bottom: 8px; font-size: .9375rem; }
 .waitlist__row { display: grid; gap: 10px; }
-.waitlist input {
+.waitlist input[type="email"] {
   width: 100%;
   min-height: 56px;
   padding: 0 20px;
@@ -229,12 +229,15 @@ p { text-wrap: pretty; }
   font: inherit;
 }
 .waitlist__note { margin-top: 12px; color: var(--lichen); font-size: .9375rem; line-height: 1.5; }
+.waitlist__note + .waitlist__note { margin-top: 4px; }
+.waitlist__note a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.waitlist__note a:hover { color: var(--paper); }
 .waitlist__status:not(:empty) { margin-top: 12px; }
 
 @media (min-width: 560px) {
   .waitlist__row { grid-template-columns: minmax(0, 1fr) auto; gap: 0; }
-  .waitlist input { border-right: 0; }
-  .waitlist input:focus-visible { z-index: 1; }
+  .waitlist input[type="email"] { border-right: 0; }
+  .waitlist input[type="email"]:focus-visible { z-index: 1; }
 }
 @media (min-width: 860px) {
   .intro { grid-template-columns: 1fr 1fr; gap: 0; }

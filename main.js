@@ -44,10 +44,19 @@ const translations = {
     de: 'Kein Spam. Früher Zugang und ehrliche Updates, ein paar Mal im Jahr.',
     en: 'No spam. Early access and honest updates, a few times a year.',
   },
-  // Only shown while the form has no email service (see the TODO in index.html).
-  waitlistNotConnected: {
-    de: 'Die Warteliste ist noch nicht freigeschaltet. Ihre Adresse wurde nicht gespeichert.',
-    en: 'The waitlist is not open yet. Your address was not saved.',
+  waitlistPrivacy: { de: 'Wie wir mit Ihrer Adresse umgehen:', en: 'How we handle your address:' },
+  waitlistSending: { de: 'Wird gesendet …', en: 'Sending …' },
+  waitlistDone: {
+    de: 'Fast geschafft. Bitte bestätigen Sie Ihre Adresse über den Link in der E-Mail, die wir Ihnen geschickt haben.',
+    en: 'Almost done. Please confirm your address using the link in the email we sent you.',
+  },
+  waitlistInvalid: {
+    de: 'Bitte prüfen Sie Ihre E-Mail-Adresse und versuchen Sie es noch einmal.',
+    en: 'Please check your email address and try again.',
+  },
+  waitlistFailed: {
+    de: 'Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es später noch einmal.',
+    en: "The sign-up didn't work. Please try again later.",
   },
 
   // 2 Problem
@@ -344,8 +353,8 @@ function setLanguage(next) {
   document.title = page === 'home' ? t('metaTitle') : `${t(page)} · Farmbyrd`;
   if (page === 'home') document.querySelector('meta[name="description"]').content = t('heroText');
 
-  const status = document.querySelector('.waitlist__status');
-  if (status && status.textContent) status.textContent = t('waitlistNotConnected');
+  const status = document.querySelector('.waitlist__status[data-message]');
+  if (status) status.textContent = t(status.dataset.message);
 
   counters.forEach(renderCounter);
   startWords();
@@ -373,12 +382,40 @@ document.querySelectorAll('[data-lang]').forEach((button) => {
 /* ---------- Waitlist form ---------- */
 
 const form = document.querySelector('.waitlist');
+
+function showWaitlistMessage(key) {
+  const status = form.querySelector('.waitlist__status');
+  status.dataset.message = key;
+  status.textContent = t(key);
+}
+
+/* Brevo answers {"success": true}, or status 400 with errors.EMAIL when it rejects the address. */
+async function sendToWaitlist() {
+  const data = new FormData(form);
+  data.append('locale', lang);
+  data.append('html_type', 'simple');
+  const response = await fetch(form.action, { method: 'POST', body: data, credentials: 'omit' });
+  const answer = await response.json();
+  if (answer.success === true) return 'waitlistDone';
+  return answer.errors?.EMAIL ? 'waitlistInvalid' : 'waitlistFailed';
+}
+
 if (form) {
-  form.addEventListener('submit', (event) => {
-    // Once the action in index.html is a real URL, the form sends normally.
-    if (!form.getAttribute('action').startsWith('#TODO')) return;
+  let sending = false;
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    form.querySelector('.waitlist__status').textContent = t('waitlistNotConnected');
+    if (sending) return;
+    sending = true;
+    showWaitlistMessage('waitlistSending');
+    let result = 'waitlistFailed';
+    try {
+      result = await sendToWaitlist();
+    } catch {
+      // Offline or blocked: keep the "didn't work" message.
+    }
+    if (result === 'waitlistDone') form.reset();
+    showWaitlistMessage(result);
+    sending = false;
   });
 }
 
