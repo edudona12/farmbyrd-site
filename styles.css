@@ -416,7 +416,10 @@ p { text-wrap: pretty; }
   padding: clamp(56px, 7.2vw, 170px) var(--edge) clamp(72px, 9vw, 200px);
 }
 .legal .title { margin-bottom: clamp(32px, 4vw, 72px); }
-.legal li { max-width: 860px; padding-block: 20px; }
+.legal section { max-width: 68ch; margin-top: clamp(36px, 3.4vw, 64px); }
+.legal h2 { margin-bottom: 12px; font: 400 1.5rem/1.3 var(--head); }
+.legal p + p { margin-top: 14px; }
+.legal a { overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* ---------- Motion ---------- */
 

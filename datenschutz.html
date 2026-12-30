@@ -37,18 +37,48 @@
     <a href="index.html#waitlist" data-i18n="waitlistButton">Auf die Warteliste</a>
   </nav>
 
-  <!-- TODO: replace every placeholder below (texts are in main.js) with reviewed legal text. -->
+  <!-- Texts are in main.js; names, address and contact details are edited here.
+       TODO: check the hosting paragraph once the site is online (it assumes Cloudflare). -->
   <main class="legal" id="main">
     <h1 class="title" data-i18n="privacy">Datenschutz</h1>
-    <ul>
-      <li data-i18n="privacyController">[TODO: Verantwortlicher – Name, Anschrift, Kontakt]</li>
-      <li data-i18n="privacyHosting">[TODO: Hosting und Server-Logs]</li>
-      <li data-i18n="privacyWaitlist">[TODO: Warteliste – E-Mail-Dienst, Zweck, Speicherdauer, Einwilligung]</li>
-      <li data-i18n="privacySurvey">[TODO: Umfrage – externer Dienst Google Forms]</li>
-      <li data-i18n="privacyStorage">[TODO: Gespeicherte Sprachauswahl im Browser (localStorage)]</li>
-      <li data-i18n="privacyAnalytics">[TODO: Cloudflare Web Analytics, falls aktiviert]</li>
-      <li data-i18n="privacyRights">[TODO: Rechte der betroffenen Personen]</li>
-    </ul>
+    <section>
+      <h2 data-i18n="privacyControllerTitle">Wer verantwortlich ist</h2>
+      <p>Eduardo Donatangelo<br>Raphael Leonhardt<br>Störingstraße 1a<br>86465 Heretsried (Lauterbrunn)</p>
+      <p><a href="tel:+491622316125">+49 162 2316125</a><br><a href="mailto:eduardo.donatangelo@gmail.com">eduardo.donatangelo@gmail.com</a></p>
+    </section>
+    <section>
+      <h2 data-i18n="privacyHostingTitle">Aufruf der Website</h2>
+      <p data-i18n="privacyHosting1">Diese Website wird von Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technische Daten wie Ihre IP-Adresse, den Zeitpunkt, die aufgerufene Seite und Angaben zu Ihrem Browser. Das ist nötig, um die Seite anzuzeigen und vor Angriffen zu schützen.</p>
+      <p data-i18n="privacyHosting2">Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare arbeitet in unserem Auftrag. Daten können dabei in die USA gelangen; Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert.</p>
+    </section>
+    <section>
+      <h2 data-i18n="privacyWaitlistTitle">Warteliste</h2>
+      <p data-i18n="privacyWaitlist1">Wenn Sie sich eintragen, speichern wir Ihre E-Mail-Adresse, um Ihnen ein paar Mal im Jahr Neuigkeiten und Angebote zum frühen Zugang zu Farmbyrd zu schicken. Sie erhalten zuerst eine E-Mail mit einem Link. Erst wenn Sie ihn anklicken, stehen Sie auf der Liste. Gespeichert wird auch, wann Sie sich eingetragen und bestätigt haben, damit wir Ihre Einwilligung nachweisen können.</p>
+      <p data-i18n="privacyWaitlist2">Dafür nutzen wir den Dienst Brevo (Kontakt in Deutschland: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin), der die Daten in unserem Auftrag verarbeitet. Erst wenn Sie das Formular absenden, werden Daten an Brevo übertragen.</p>
+      <p data-i18n="privacyWaitlist3">Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit für die Zukunft widerrufen, über den Abmeldelink in jeder E-Mail oder mit einer Nachricht an uns. Wir speichern Ihre Adresse, bis Sie sich abmelden, längstens bis wir die Warteliste beenden.</p>
+    </section>
+    <section>
+      <h2 data-i18n="privacySurveyTitle">Umfrage</h2>
+      <p data-i18n="privacySurvey1">Der Link „Zur Umfrage“ führt zu Google Forms. Erst wenn Sie ihn anklicken, werden Daten wie Ihre IP-Adresse an Google übertragen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei können Daten auch außerhalb der EU verarbeitet werden, zum Beispiel in den USA.</p>
+      <p data-i18n="privacySurvey2">Wir werten die Antworten aus, um das Problem besser zu verstehen (Art. 6 Abs. 1 lit. f DSGVO). Die Teilnahme ist freiwillig. Mehr dazu in der Datenschutzerklärung von Google:</p>
+      <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+    </section>
+    <section>
+      <h2 data-i18n="privacyMailTitle">Wenn Sie uns schreiben oder anrufen</h2>
+      <p data-i18n="privacyMail1">Wir verwenden Ihre Angaben, um Ihre Anfrage zu beantworten, zum Beispiel wenn Sie Testbetrieb werden möchten (Art. 6 Abs. 1 lit. b oder f DSGVO). Unser Postfach liegt bei Google (Gmail). Wir löschen Ihre Nachricht, wenn sie erledigt ist und keine gesetzliche Pflicht zur Aufbewahrung besteht.</p>
+    </section>
+    <section>
+      <h2 data-i18n="privacyStorageTitle">Sprachauswahl</h2>
+      <p data-i18n="privacyStorage1">Wenn Sie zwischen Deutsch und Englisch wechseln, merkt sich Ihr Browser diese Auswahl auf Ihrem Gerät (localStorage). Sie wird nicht an uns übertragen und Sie können sie in Ihrem Browser jederzeit löschen. Wir setzen keine Cookies und zählen keine Besucher.</p>
+    </section>
+    <section>
+      <h2 data-i18n="privacyRightsTitle">Ihre Rechte</h2>
+      <p data-i18n="privacyRights1">Sie können Auskunft über Ihre Daten verlangen, sie berichtigen, löschen oder einschränken lassen und sie in einem gängigen Format erhalten. Eine Nachricht an uns genügt.</p>
+      <p data-i18n="privacyRights2">Widerspruchsrecht: Soweit wir Daten auf Grundlage eines berechtigten Interesses verarbeiten, können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</p>
+      <p data-i18n="privacyRights3">Sie können sich außerdem bei einer Datenschutzbehörde beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach:</p>
+      <p><a href="https://www.lda.bayern.de" target="_blank" rel="noopener">www.lda.bayern.de</a></p>
+      <p data-i18n="privacyRights4">Stand: Dezember 2026</p>
+    </section>
   </main>
 
   <footer class="footer">

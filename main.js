@@ -175,48 +175,97 @@ const translations = {
     en: 'Long green rows of vines run towards a wooded hill under a blue sky',
   },
 
-  // impressum.html (placeholders only)
-  imprintProvider: {
-    de: '[TODO: Anbieter – Name, Rechtsform, Anschrift]',
-    en: '[TODO: Provider – name, legal form, postal address]',
+  // impressum.html
+  imprintProviderTitle: {
+    de: 'Angaben gemäß § 5 DDG',
+    en: 'Information according to § 5 DDG',
   },
-  imprintContact: { de: '[TODO: Kontakt – E-Mail, Telefon]', en: '[TODO: Contact – email, phone]' },
-  imprintRepresentatives: {
-    de: '[TODO: Vertretungsberechtigte Personen]',
-    en: '[TODO: Authorised representatives]',
-  },
-  imprintRegister: {
-    de: '[TODO: Registereintrag und Umsatzsteuer-ID, falls vorhanden]',
-    en: '[TODO: Register entry and VAT ID, if any]',
-  },
-  imprintContent: {
-    de: '[TODO: Verantwortlich für den Inhalt]',
-    en: '[TODO: Person responsible for the content]',
+  imprintContactTitle: {
+    de: 'Kontakt',
+    en: 'Contact',
   },
 
-  // datenschutz.html (placeholders only)
-  privacyController: {
-    de: '[TODO: Verantwortlicher – Name, Anschrift, Kontakt]',
-    en: '[TODO: Data controller – name, address, contact]',
+  // datenschutz.html
+  privacyControllerTitle: {
+    de: 'Wer verantwortlich ist',
+    en: 'Who is responsible',
   },
-  privacyHosting: { de: '[TODO: Hosting und Server-Logs]', en: '[TODO: Hosting and server logs]' },
-  privacyWaitlist: {
-    de: '[TODO: Warteliste – E-Mail-Dienst, Zweck, Speicherdauer, Einwilligung]',
-    en: '[TODO: Waitlist – email service, purpose, retention, consent]',
+  privacyHostingTitle: {
+    de: 'Aufruf der Website',
+    en: 'Visiting the website',
   },
-  privacySurvey: {
-    de: '[TODO: Umfrage – externer Dienst Google Forms]',
-    en: '[TODO: Survey – external service Google Forms]',
+  privacyHosting1: {
+    de: 'Diese Website wird von Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technische Daten wie Ihre IP-Adresse, den Zeitpunkt, die aufgerufene Seite und Angaben zu Ihrem Browser. Das ist nötig, um die Seite anzuzeigen und vor Angriffen zu schützen.',
+    en: 'This website is delivered by Cloudflare (Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA). When you visit, Cloudflare processes technical data such as your IP address, the time, the page you open and details about your browser. This is needed to show the page and protect it from attacks.',
   },
-  privacyStorage: {
-    de: '[TODO: Gespeicherte Sprachauswahl im Browser (localStorage)]',
-    en: '[TODO: Language choice stored in the browser (localStorage)]',
+  privacyHosting2: {
+    de: 'Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare arbeitet in unserem Auftrag. Daten können dabei in die USA gelangen; Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert.',
+    en: 'The legal basis is our legitimate interest in a secure, working website (Art. 6(1)(f) GDPR). Cloudflare works on our behalf. Data may reach the USA in the process; Cloudflare is certified under the EU-U.S. Data Privacy Framework.',
   },
-  privacyAnalytics: {
-    de: '[TODO: Cloudflare Web Analytics, falls aktiviert]',
-    en: '[TODO: Cloudflare Web Analytics, if enabled]',
+  privacyWaitlistTitle: {
+    de: 'Warteliste',
+    en: 'Waitlist',
   },
-  privacyRights: { de: '[TODO: Rechte der betroffenen Personen]', en: '[TODO: Rights of data subjects]' },
+  privacyWaitlist1: {
+    de: 'Wenn Sie sich eintragen, speichern wir Ihre E-Mail-Adresse, um Ihnen ein paar Mal im Jahr Neuigkeiten und Angebote zum frühen Zugang zu Farmbyrd zu schicken. Sie erhalten zuerst eine E-Mail mit einem Link. Erst wenn Sie ihn anklicken, stehen Sie auf der Liste. Gespeichert wird auch, wann Sie sich eingetragen und bestätigt haben, damit wir Ihre Einwilligung nachweisen können.',
+    en: 'When you sign up, we store your email address so that we can send you news and offers of early access to Farmbyrd a few times a year. You first receive an email with a link. You are only on the list once you click it. We also store when you signed up and confirmed, so that we can prove your consent.',
+  },
+  privacyWaitlist2: {
+    de: 'Dafür nutzen wir den Dienst Brevo (Kontakt in Deutschland: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin), der die Daten in unserem Auftrag verarbeitet. Erst wenn Sie das Formular absenden, werden Daten an Brevo übertragen.',
+    en: 'We use the service Brevo for this (contact in Germany: Brevo GmbH, Köpenicker Str. 126, 10179 Berlin), which processes the data on our behalf. Data is only sent to Brevo when you submit the form.',
+  },
+  privacyWaitlist3: {
+    de: 'Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit für die Zukunft widerrufen, über den Abmeldelink in jeder E-Mail oder mit einer Nachricht an uns. Wir speichern Ihre Adresse, bis Sie sich abmelden, längstens bis wir die Warteliste beenden.',
+    en: 'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time for the future, using the unsubscribe link in every email or by sending us a message. We keep your address until you unsubscribe, or at the latest until we close the waitlist.',
+  },
+  privacySurveyTitle: {
+    de: 'Umfrage',
+    en: 'Survey',
+  },
+  privacySurvey1: {
+    de: 'Der Link „Zur Umfrage“ führt zu Google Forms. Erst wenn Sie ihn anklicken, werden Daten wie Ihre IP-Adresse an Google übertragen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei können Daten auch außerhalb der EU verarbeitet werden, zum Beispiel in den USA.',
+    en: 'The “Take the survey” link leads to Google Forms. Only when you click it is data such as your IP address sent to Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). Data may also be processed outside the EU, for example in the USA.',
+  },
+  privacySurvey2: {
+    de: 'Wir werten die Antworten aus, um das Problem besser zu verstehen (Art. 6 Abs. 1 lit. f DSGVO). Die Teilnahme ist freiwillig. Mehr dazu in der Datenschutzerklärung von Google:',
+    en: 'We use the answers to understand the problem better (Art. 6(1)(f) GDPR). Taking part is voluntary. More in Google’s privacy policy:',
+  },
+  privacyMailTitle: {
+    de: 'Wenn Sie uns schreiben oder anrufen',
+    en: 'If you write to us or call us',
+  },
+  privacyMail1: {
+    de: 'Wir verwenden Ihre Angaben, um Ihre Anfrage zu beantworten, zum Beispiel wenn Sie Testbetrieb werden möchten (Art. 6 Abs. 1 lit. b oder f DSGVO). Unser Postfach liegt bei Google (Gmail). Wir löschen Ihre Nachricht, wenn sie erledigt ist und keine gesetzliche Pflicht zur Aufbewahrung besteht.',
+    en: 'We use your details to answer your request, for example if you would like to become a test farm (Art. 6(1)(b) or (f) GDPR). Our mailbox is hosted by Google (Gmail). We delete your message once the matter is settled, unless the law requires us to keep it.',
+  },
+  privacyStorageTitle: {
+    de: 'Sprachauswahl',
+    en: 'Language choice',
+  },
+  privacyStorage1: {
+    de: 'Wenn Sie zwischen Deutsch und Englisch wechseln, merkt sich Ihr Browser diese Auswahl auf Ihrem Gerät (localStorage). Sie wird nicht an uns übertragen und Sie können sie in Ihrem Browser jederzeit löschen. Wir setzen keine Cookies und zählen keine Besucher.',
+    en: 'When you switch between German and English, your browser remembers the choice on your device (localStorage). It is not sent to us, and you can delete it in your browser at any time. We do not set cookies and do not count visitors.',
+  },
+  privacyRightsTitle: {
+    de: 'Ihre Rechte',
+    en: 'Your rights',
+  },
+  privacyRights1: {
+    de: 'Sie können Auskunft über Ihre Daten verlangen, sie berichtigen, löschen oder einschränken lassen und sie in einem gängigen Format erhalten. Eine Nachricht an uns genügt.',
+    en: 'You can ask for access to your data, have it corrected, deleted or restricted, and receive it in a common format. A message to us is enough.',
+  },
+  privacyRights2: {
+    de: 'Widerspruchsrecht: Soweit wir Daten auf Grundlage eines berechtigten Interesses verarbeiten, können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).',
+    en: 'Right to object: where we process data on the basis of a legitimate interest, you can object at any time for reasons arising from your particular situation (Art. 21 GDPR).',
+  },
+  privacyRights3: {
+    de: 'Sie können sich außerdem bei einer Datenschutzbehörde beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach:',
+    en: 'You can also complain to a data protection authority. The one responsible for us is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach:',
+  },
+  privacyRights4: {
+    de: 'Stand: Dezember 2026',
+    en: 'Last updated: December 2026',
+  },
 };
 
 const STORAGE_KEY = 'farmbyrd-lang';
