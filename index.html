@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farmbyrd · Physische KI für die Landwirtschaft · in Entwicklung</title>
-  <meta name="description" content="Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.">
+  <meta name="description" content="Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Rabenkrähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.">
   <meta name="theme-color" content="#333D29">
   <link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="preload" href="fonts/urbanist-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/urbanist-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -21,7 +21,7 @@
 <!-- The German text below is the fallback for visitors without JavaScript.
      Edit texts in main.js: it overwrites everything marked data-i18n on load. -->
 <body data-page="home">
-  <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+  <a class="skip" href="#start" data-i18n="skip">Zum Inhalt springen</a>
 
   <main id="main">
 
@@ -39,7 +39,7 @@
         </picture>
       </div>
       <div class="top">
-        <p data-i18n="heroLabel">Physische KI für die Landwirtschaft · in Entwicklung</p>
+        <p data-i18n="heroLabel">Eine Drohne gegen Krähen auf dem Feld · in Entwicklung</p>
         <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Sprache">
           <button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch" aria-pressed="true">DE</button>
           <span aria-hidden="true">/</span>
@@ -61,17 +61,21 @@
     </nav>
 
     <!-- 2 INTRO + WAITLIST -->
-    <section class="intro">
+    <section class="intro" id="start" tabindex="-1">
+      <div>
       <p class="title changing">
         <span class="sr" data-i18n="rotForAll">Für Ackerbauern, Rinderhalter, Schafhalter und Gemischtbetriebe</span>
         <span class="changing__fixed" aria-hidden="true"><span data-i18n="rotForBefore">Für</span> <span class="changing__box" data-words="rotForWords" aria-live="off"><span class="changing__word">Ackerbauern</span></span></span>
       </p>
+      <!-- Shown by main.js while the words change; stops both groups of changing words. -->
+      <button class="words" type="button" data-i18n="wordsStop" hidden>Bewegung anhalten</button>
+      </div>
       <div>
-        <p class="intro__text" data-i18n="heroText">Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.</p>
+        <p class="intro__text" data-i18n="heroText">Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Rabenkrähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.</p>
 
         <!-- Sends to the Brevo form "Warteliste" (double opt-in). main.js sends it and shows the answer here.
              No Brevo script, style or font is loaded. EMAIL and email_address_check are Brevo's field names. -->
-        <form class="waitlist" id="waitlist" action="https://1e5c28a3.sibforms.com/serve/MUIFAIiVgCrwap9Jwqm3zBiBhxVQ-5TerFE6VGWJWjLr9UUoP0u0k7E-uiQ6e55ZF7FUQWqdQ_fF3w_y9rwL2WlQs5DBuj9u6lwle4jIHbJXC0UU0o8JphtGQgnJw2SODS8FImi5-7jxqVZRi2pwLeKACGyUUAsAOV1IQg5z_cDYBT0bQYa2f1a823b8eoM2m2fQ6f2cJ9EK9ANTBw==" method="post">
+        <form class="waitlist" id="waitlist" data-i18n-attr="aria-label:waitlistButton" aria-label="Auf die Warteliste" action="https://1e5c28a3.sibforms.com/serve/MUIFAIiVgCrwap9Jwqm3zBiBhxVQ-5TerFE6VGWJWjLr9UUoP0u0k7E-uiQ6e55ZF7FUQWqdQ_fF3w_y9rwL2WlQs5DBuj9u6lwle4jIHbJXC0UU0o8JphtGQgnJw2SODS8FImi5-7jxqVZRi2pwLeKACGyUUAsAOV1IQg5z_cDYBT0bQYa2f1a823b8eoM2m2fQ6f2cJ9EK9ANTBw==" method="post">
           <label for="email" data-i18n="emailLabel">E-Mail-Adresse</label>
           <div class="waitlist__row">
             <input id="email" name="EMAIL" type="email" autocomplete="email" inputmode="email" required aria-describedby="waitlist-note">
@@ -79,11 +83,11 @@
               <span data-i18n="waitlistButton">Auf die Warteliste</span>
             </button>
           </div>
+          <p class="waitlist__status" role="status"></p>
           <!-- Trap for robots: people never see it, and it must stay empty. -->
           <input class="sr" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="waitlist__note" id="waitlist-note" data-i18n="waitlistNote">Kein Spam. Früher Zugang und ehrliche Updates, ein paar Mal im Jahr.</p>
           <p class="waitlist__note"><span data-i18n="waitlistPrivacy">Wie wir mit Ihrer Adresse umgehen:</span> <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a></p>
-          <p class="waitlist__status" role="status"></p>
         </form>
       </div>
     </section>
@@ -91,12 +95,15 @@
     <!-- 3 PROBLEM -->
     <section id="problem" aria-labelledby="problem-title">
       <div class="birds">
-        <img src="images/birds-over-trees-2000.webp" srcset="images/birds-over-trees-900.webp 900w, images/birds-over-trees-2000.webp 2000w"
+        <picture>
+          <source media="(max-width: 500px)" type="image/webp" srcset="images/birds-over-trees-phone-900.webp">
+          <img src="images/birds-over-trees-2000.webp" srcset="images/birds-over-trees-900.webp 900w, images/birds-over-trees-2000.webp 2000w"
             sizes="(max-width: 860px) 200vw, 100vw" width="2000" height="1494" loading="lazy" decoding="async"
             data-i18n-attr="alt:altBirds" alt="Ein großer Schwarm dunkler Vögel kreist in der Dämmerung über kahlen Bäumen">
+        </picture>
         <div class="birds__text">
-          <p data-i18n="problemLabel">Das Problem</p>
-          <h2 class="title" id="problem-title" data-i18n="statement">Die Saatkrähen in Bayern haben sich in weniger als zehn Jahren verdoppelt.</h2>
+          <p class="label" data-i18n="problemLabel">Das Problem</p>
+          <h2 class="title" id="problem-title" data-i18n="statement">Die Zahl der Saatkrähen in Bayern hat sich in weniger als zehn Jahren verdoppelt.</h2>
         </div>
       </div>
       <div class="facts">
@@ -131,23 +138,23 @@
       </div>
       <div class="box how__box">
         <p class="label" data-i18n="howLabel">So soll es funktionieren</p>
-        <h2 class="title title--small" id="how-title" data-i18n="howTitle">Gebaut, um zu schützen, was Sie anbauen.</h2>
+        <h2 class="title title--small" id="how-title" data-i18n="howTitle">Gedacht, um zu schützen, was Sie anbauen.</h2>
       </div>
       <ol class="steps">
         <li class="step">
           <span class="step__number" aria-hidden="true">01</span>
           <h3 data-i18n="step1Title">Fläche festlegen</h3>
-          <p data-i18n="step1Text">Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom lädt die Drohne zwischen den Flügen.</p>
+          <p data-i18n="step1Text">Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom soll die Drohne zwischen den Flügen laden.</p>
         </li>
         <li class="step">
           <span class="step__number" aria-hidden="true">02</span>
           <h3 data-i18n="step2Title">Nur eingreifen, wenn nötig</h3>
-          <p data-i18n="step2Text">Die Drohne startet erst, wenn Tiere kommen, und wechselt jedes Mal Töne und Flugweg, damit sich die Vögel möglichst nicht daran gewöhnen.</p>
+          <p data-i18n="step2Text">Die Drohne soll erst starten, wenn Tiere kommen, und jedes Mal Töne und Flugweg wechseln, damit sich die Vögel möglichst nicht daran gewöhnen.</p>
         </li>
         <li class="step">
           <span class="step__number" aria-hidden="true">03</span>
           <h3 data-i18n="step3Title">Sehen, was passiert ist</h3>
-          <p data-i18n="step3Text">Jeder Einsatz wird festgehalten, damit Sie wissen, wann und wo die Tiere zurückkommen.</p>
+          <p data-i18n="step3Text">Jeder Einsatz soll festgehalten werden, damit Sie wissen, wann und wo die Tiere zurückkommen.</p>
         </li>
       </ol>
     </section>
@@ -155,13 +162,16 @@
     <!-- 5 ABOUT -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="photo about__valley">
-        <img src="images/farmhouse-valley-1100.webp" srcset="images/farmhouse-valley-640.webp 640w, images/farmhouse-valley-1100.webp 1100w"
+        <picture>
+          <source media="(max-width: 500px)" type="image/webp" srcset="images/farmhouse-valley-phone-900.webp">
+          <img src="images/farmhouse-valley-1100.webp" srcset="images/farmhouse-valley-640.webp 640w, images/farmhouse-valley-1100.webp 1100w"
             sizes="(max-width: 860px) 100vw, 42vw" width="1100" height="1649" loading="lazy" decoding="async"
             data-i18n-attr="alt:altValley" alt="Zwei Kühe grasen am Hang über einem Bauernhaus, dahinter grüne Hügel und Wälder im Abendlicht">
+        </picture>
       </div>
       <div class="panel about__big">
         <h2 class="label" id="about-title" data-i18n="aboutLabel">Über uns</h2>
-        <p class="title title--small" data-i18n="aboutBig">Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr damit kämpfen.</p>
+        <p class="title title--small" data-i18n="aboutBig">Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr mit Krähenschäden kämpfen.</p>
       </div>
       <div class="photo about__cow">
         <img src="images/brown-cow-1000.webp" srcset="images/brown-cow-600.webp 600w, images/brown-cow-1000.webp 1000w"
@@ -176,9 +186,9 @@
     <!-- 6 SURVEY -->
     <section class="survey" id="survey" aria-labelledby="survey-title">
       <div class="panel panel--sand">
-        <h2 class="title" id="survey-title" data-i18n="surveyTitle">Helfen Sie uns mit 3 Minuten.</h2>
+        <h2 class="title" id="survey-title" data-i18n="surveyTitle">Haben Sie 3&nbsp;Minuten für uns?</h2>
         <div>
-          <p data-i18n="surveyText">Bevor wir etwas bauen, wollen wir verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.</p>
+          <p data-i18n="surveyText">Wir wollen verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.</p>
           <a class="btn btn--umber" href="https://forms.gle/LQ15MvUWDbaQoKWs9" target="_blank" rel="noopener">
             <span data-i18n="surveyButton">Zur Umfrage</span> <span class="sr" data-i18n="newTab">(öffnet in neuem Tab)</span>
           </a>
@@ -194,23 +204,37 @@
     <!-- 7 TEST FARM + FINAL CALL -->
     <section class="join" id="join" aria-labelledby="join-title">
       <div class="join__photo">
-        <img src="images/vineyard-rows-2000.webp" srcset="images/vineyard-rows-900.webp 900w, images/vineyard-rows-2000.webp 2000w"
+        <picture>
+          <source media="(max-width: 500px)" type="image/webp" srcset="images/vineyard-rows-phone-900.webp">
+          <img src="images/vineyard-rows-2000.webp" srcset="images/vineyard-rows-900.webp 900w, images/vineyard-rows-2000.webp 2000w"
             sizes="(max-width: 860px) 150vw, 100vw" width="2000" height="1332" loading="lazy" decoding="async"
             data-i18n-attr="alt:altRows" alt="Lange grüne Rebzeilen laufen auf einen bewaldeten Hügel unter blauem Himmel zu">
+        </picture>
       </div>
       <div class="box join__box">
         <h2 class="title" id="join-title" data-i18n="joinTitle">Ein sicherer Hof beginnt hier.</h2>
-        <p data-i18n="joinText">Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich als Testbetrieb melden.</p>
-        <div class="join__buttons">
-          <a class="btn" href="#waitlist" data-i18n="waitlistButton">Auf die Warteliste</a>
-          <a class="btn btn--quiet" href="mailto:eduardo.donatangelo@gmail.com?subject=Testbetrieb%20Farmbyrd" data-i18n="testFarmButton">Testbetrieb werden</a>
-        </div>
+        <p data-i18n="joinText">Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich per E-Mail als Testbetrieb melden.</p>
+        <!-- Same form as at the top, so nobody has to scroll back. -->
+        <form class="waitlist" data-i18n-attr="aria-label:waitlistButton" aria-label="Auf die Warteliste" action="https://1e5c28a3.sibforms.com/serve/MUIFAIiVgCrwap9Jwqm3zBiBhxVQ-5TerFE6VGWJWjLr9UUoP0u0k7E-uiQ6e55ZF7FUQWqdQ_fF3w_y9rwL2WlQs5DBuj9u6lwle4jIHbJXC0UU0o8JphtGQgnJw2SODS8FImi5-7jxqVZRi2pwLeKACGyUUAsAOV1IQg5z_cDYBT0bQYa2f1a823b8eoM2m2fQ6f2cJ9EK9ANTBw==" method="post">
+          <label for="email-end" data-i18n="emailLabel">E-Mail-Adresse</label>
+          <div class="waitlist__row">
+            <input id="email-end" name="EMAIL" type="email" autocomplete="email" inputmode="email" required aria-describedby="waitlist-note-end">
+            <button class="btn" type="submit">
+              <span data-i18n="waitlistButton">Auf die Warteliste</span>
+            </button>
+          </div>
+          <p class="waitlist__status" role="status"></p>
+          <input class="sr" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="waitlist__note" id="waitlist-note-end" data-i18n="waitlistNote">Kein Spam. Früher Zugang und ehrliche Updates, ein paar Mal im Jahr.</p>
+          <p class="waitlist__note"><span data-i18n="waitlistPrivacy">Wie wir mit Ihrer Adresse umgehen:</span> <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a></p>
+        </form>
+        <a class="btn btn--quiet" href="mailto:eduardo.donatangelo@gmail.com?subject=Testbetrieb%20Farmbyrd" data-i18n="testFarmButton">Testbetrieb werden</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 Farmbyrd · Heretsried, Bayern<br><span class="footer__credit">Fotos: Unsplash</span></p>
+    <p><span data-i18n="footerPlace">© 2026 Farmbyrd · Heretsried, Bayern</span><br><span class="footer__credit" data-i18n="photoCredit">Fotos: Unsplash</span></p>
     <p class="footer__links">
       <a href="impressum.html" data-i18n="imprint">Impressum</a>
       <a href="datenschutz.html" data-i18n="privacy">Datenschutz</a>

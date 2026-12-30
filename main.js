@@ -13,7 +13,10 @@ const translations = {
   logoHomeLabel: { de: 'Farmbyrd, zur Startseite', en: 'Farmbyrd, to the home page' },
   navLabel: { de: 'Abschnitte', en: 'Sections' },
   navProblem: { de: 'Problem', en: 'Problem' },
-  navHow: { de: 'So Soll es Funktionieren', en: 'How It Works' },
+  navHow: {
+    de: 'So Soll es Funktionieren',
+    en: 'How It Should Work',
+  },
   navAbout: { de: 'Über Uns', en: 'About' },
   tipTop: { de: 'Nach oben', en: 'Back to top' },
   langLabel: { de: 'Sprache', en: 'Language' },
@@ -21,8 +24,8 @@ const translations = {
 
   // 1 Hero
   heroLabel: {
-    de: 'Physische KI für die Landwirtschaft · in Entwicklung',
-    en: 'Physical AI for agriculture · in development',
+    de: 'Eine Drohne gegen Krähen auf dem Feld · in Entwicklung',
+    en: 'A drone to keep crows off fields · in development',
   },
   heroTitle: { de: 'Schutz, der abhebt.', en: 'Protection takes flight.' },
   rotForBefore: { de: 'Für', en: 'For' },
@@ -34,9 +37,11 @@ const translations = {
     de: 'Für Ackerbauern, Rinderhalter, Schafhalter und Gemischtbetriebe',
     en: 'For crop farmers, cattle farmers, sheep keepers and mixed farms',
   },
+  wordsStop: { de: 'Bewegung anhalten', en: 'Pause motion' },
+  wordsStart: { de: 'Bewegung starten', en: 'Resume motion' },
   heroText: {
-    de: 'Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Krähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.',
-    en: 'Farmbyrd is building a drone that lives in a solar-powered station at the edge of your field. It is designed to guard a set area and move rooks, crows and other unwanted visitors on, so your seed stays where it belongs.',
+    de: 'Farmbyrd entwickelt eine Drohne, die in einer solarbetriebenen Station am Feldrand steht. Sie soll eine festgelegte Fläche bewachen und Saatkrähen, Rabenkrähen und andere ungebetene Gäste vertreiben, damit Ihre Saat bleibt, wo sie hingehört.',
+    en: 'Farmbyrd is developing a drone that sits in a solar-powered station at the edge of your field. It is designed to guard a set area and move rooks, crows and other unwanted visitors on, so your seed stays where it belongs.',
   },
   emailLabel: { de: 'E-Mail-Adresse', en: 'Email address' },
   waitlistButton: { de: 'Auf die Warteliste', en: 'Join the waitlist' },
@@ -47,7 +52,7 @@ const translations = {
   waitlistPrivacy: { de: 'Wie wir mit Ihrer Adresse umgehen:', en: 'How we handle your address:' },
   waitlistSending: { de: 'Wird gesendet …', en: 'Sending …' },
   waitlistDone: {
-    de: 'Fast geschafft. Bitte bestätigen Sie Ihre Adresse über den Link in der E-Mail, die wir Ihnen geschickt haben.',
+    de: 'Fast geschafft. Bitte bestätigen Sie Ihre Adresse über den Link in der E-\u2060Mail, die wir Ihnen geschickt haben.',
     en: 'Almost done. Please confirm your address using the link in the email we sent you.',
   },
   waitlistInvalid: {
@@ -62,8 +67,8 @@ const translations = {
   // 2 Problem
   problemLabel: { de: 'Das Problem', en: 'The problem' },
   statement: {
-    de: 'Die Saatkrähen in Bayern haben sich in weniger als zehn Jahren verdoppelt.',
-    en: 'Rooks in Bavaria have doubled in under ten years.',
+    de: 'Die Zahl der Saatkrähen in Bayern hat sich in weniger als zehn Jahren verdoppelt.',
+    en: 'The number of rooks in Bavaria has doubled in under ten years.',
   },
   rotDamageBefore: { de: 'Schäden durch', en: 'Damage from' },
   rotDamageWords: {
@@ -83,7 +88,7 @@ const translations = {
   stat2: { de: '657.000 €+', en: '€657,000+' },
   stat2Text: {
     de: 'Schäden, gemeldet in einer einzigen Umfrage des Bauernverbands 2024',
-    en: "in damage reported in a single 2024 farmers' union survey",
+    en: "in damage reported in a single 2024 Bavarian Farmers' Association survey",
   },
   stat3: { de: '10–14', en: '10–14' },
   stat3Text: {
@@ -97,51 +102,59 @@ const translations = {
 
   // 3 How it works
   howLabel: { de: 'So soll es funktionieren', en: 'How it is designed to work' },
-  howTitle: { de: 'Gebaut, um zu schützen, was Sie anbauen.', en: 'Built to guard what you grow.' },
+  howTitle: {
+    de: 'Gedacht, um zu schützen, was Sie anbauen.',
+    en: 'Designed to guard what you grow.',
+  },
   step1Title: { de: 'Fläche festlegen', en: 'Set your area' },
   step1Text: {
-    de: 'Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom lädt die Drohne zwischen den Flügen.',
-    en: 'You mark the field or pasture. A fixed solar-powered station charges the drone between flights.',
+    de: 'Sie legen das Feld oder die Weide fest. Eine feste Station mit Solarstrom soll die Drohne zwischen den Flügen laden.',
+    en: 'You mark the field or pasture. A fixed solar-powered station is designed to charge the drone between flights.',
   },
   step2Title: { de: 'Nur eingreifen, wenn nötig', en: 'Act only when needed' },
   step2Text: {
-    de: 'Die Drohne startet erst, wenn Tiere kommen, und wechselt jedes Mal Töne und Flugweg, damit sich die Vögel möglichst nicht daran gewöhnen.',
-    en: 'The drone launches only when animals arrive, and changes its sounds and flight path every time, so birds have as little as possible to get used to.',
+    de: 'Die Drohne soll erst starten, wenn Tiere kommen, und jedes Mal Töne und Flugweg wechseln, damit sich die Vögel möglichst nicht daran gewöhnen.',
+    en: 'The drone should launch only when animals arrive, and change its sounds and flight path every time, so birds are less likely to get used to it.',
   },
   step3Title: { de: 'Sehen, was passiert ist', en: 'See what happened' },
   step3Text: {
-    de: 'Jeder Einsatz wird festgehalten, damit Sie wissen, wann und wo die Tiere zurückkommen.',
-    en: 'Every response is logged, so you know when and where animals come back.',
+    de: 'Jeder Einsatz soll festgehalten werden, damit Sie wissen, wann und wo die Tiere zurückkommen.',
+    en: 'Every flight should be logged, so you know when and where animals come back.',
   },
 
   // 4 About
   aboutLabel: { de: 'Über uns', en: 'About us' },
   aboutBig: {
-    de: 'Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr damit kämpfen.',
-    en: 'We are two founders from the Augsburg area. Before we build anything, we want to learn from the farmers who deal with this every spring.',
+    de: 'Wir sind zwei Gründer aus dem Raum Augsburg. Bevor wir etwas bauen, wollen wir von den Landwirten lernen, die jedes Frühjahr mit Krähenschäden kämpfen.',
+    en: 'We are two founders from the Augsburg area. Before we build anything, we want to learn from the farmers who deal with crow damage every spring.',
   },
   aboutSmall: {
     de: 'Farmbyrd steht ganz am Anfang. Wir sprechen mit Landwirten, recherchieren, was Tiere wirklich dauerhaft fernhält, und suchen Betriebe für erste Tests.',
-    en: 'Farmbyrd is at an early stage. We are talking to farmers, researching what really keeps animals away, and looking for farms to test with.',
+    en: 'Farmbyrd is at an early stage. We are talking to farmers, researching what really keeps animals away for good, and looking for farms to test with.',
   },
 
   // 5 Survey
-  surveyTitle: { de: 'Helfen Sie uns mit 3 Minuten.', en: 'Give us 3 minutes.' },
+  surveyTitle: {
+    de: 'Haben Sie 3\u00A0Minuten für uns?',
+    en: 'Do you have 3\u00A0minutes for us?',
+  },
   surveyText: {
-    de: 'Bevor wir etwas bauen, wollen wir verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.',
-    en: 'Before we build anything, we want to understand how big the problem really is. The survey is anonymous (in German).',
+    de: 'Wir wollen verstehen, wie groß das Problem wirklich ist. Die Umfrage ist anonym.',
+    en: 'We want to understand how big the problem really is. The survey is anonymous (in German).',
   },
   surveyButton: { de: 'Zur Umfrage', en: 'Take the survey' },
 
   // 6 Test farm + final call
   joinTitle: { de: 'Ein sicherer Hof beginnt hier.', en: 'A safer farm starts here.' },
   joinText: {
-    de: 'Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich als Testbetrieb melden.',
-    en: 'Early access and news as the drone takes shape. Farms near Augsburg can apply to be a test farm.',
+    de: 'Früher Zugang und Neuigkeiten, sobald die Drohne Form annimmt. Betriebe in der Nähe von Augsburg können sich per E-Mail als Testbetrieb melden.',
+    en: 'Early access and news as the drone takes shape. Farms near Augsburg can apply by email to be a test farm.',
   },
   testFarmButton: { de: 'Testbetrieb werden', en: 'Become a test farm' },
 
   // Footer
+  footerPlace: { de: '© 2026 Farmbyrd · Heretsried, Bayern', en: '© 2026 Farmbyrd · Heretsried, Bavaria' },
+  photoCredit: { de: 'Fotos: Unsplash', en: 'Photos: Unsplash' },
   imprint: { de: 'Impressum', en: 'Imprint' },
   privacy: { de: 'Datenschutz', en: 'Privacy' },
 
@@ -308,8 +321,8 @@ function nextWord(changer) {
   const to = newWord.getBoundingClientRect().width;
 
   const running = [
-    oldWord.animate({ opacity: [1, 0], transform: ['none', 'translateY(-10px)'] }, WORD_MOTION),
-    newWord.animate({ opacity: [0, 1], transform: ['translateY(10px)', 'none'] }, WORD_MOTION),
+    oldWord.animate({ opacity: [1, 0, 0], transform: ['none', 'translateY(-10px)'] }, WORD_MOTION),
+    newWord.animate({ opacity: [0, 0, 1], transform: ['translateY(10px)', 'none'] }, WORD_MOTION),
     box.animate({ width: [`${from}px`, `${to}px`] }, WORD_MOTION),
   ];
   changer.running = running;
@@ -320,15 +333,30 @@ function nextWord(changer) {
   };
 }
 
+const wordsButton = document.querySelector('.words');
+let wordsPaused = false;
 let wordTimer;
-function startWords() {
+function runWords() {
   clearInterval(wordTimer);
-  changers.forEach(resetChanger);
-  if (!changers.length || reducedMotion.matches) return;
+  if (!changers.length) return;
+  wordsButton.hidden = reducedMotion.matches;
+  wordsButton.dataset.i18n = wordsPaused ? 'wordsStart' : 'wordsStop';
+  wordsButton.textContent = t(wordsButton.dataset.i18n);
+  if (reducedMotion.matches || wordsPaused) return;
   wordTimer = setInterval(() => {
     if (!document.hidden) changers.forEach(nextWord);
   }, WORD_EVERY);
 }
+
+function startWords() {
+  changers.forEach(resetChanger);
+  runWords();
+}
+
+wordsButton?.addEventListener('click', () => {
+  wordsPaused = !wordsPaused;
+  runWords();
+});
 
 /* ---------- Count-up numbers ---------- */
 
@@ -402,8 +430,9 @@ function setLanguage(next) {
   document.title = page === 'home' ? t('metaTitle') : `${t(page)} · Farmbyrd`;
   if (page === 'home') document.querySelector('meta[name="description"]').content = t('heroText');
 
-  const status = document.querySelector('.waitlist__status[data-message]');
-  if (status) status.textContent = t(status.dataset.message);
+  document.querySelectorAll('.waitlist__status[data-message]').forEach((status) => {
+    status.textContent = t(status.dataset.message);
+  });
 
   counters.forEach(renderCounter);
   startWords();
@@ -428,20 +457,28 @@ document.querySelectorAll('[data-lang]').forEach((button) => {
   });
 });
 
-/* ---------- Waitlist form ---------- */
+/* ---------- Waitlist forms (one at the top, one at the end) ---------- */
 
-const form = document.querySelector('.waitlist');
-
-function showWaitlistMessage(key) {
+function showWaitlistMessage(form, key) {
   const status = form.querySelector('.waitlist__status');
   status.dataset.message = key;
   status.textContent = t(key);
+  // Not while sending: a second scroll would cancel the first.
+  if (key !== 'waitlistSending') status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 
-/* Brevo answers {"success": true}, or status 400 with errors.EMAIL when it rejects the address. */
-async function sendToWaitlist() {
+function clearWaitlistMessage(form) {
+  const status = form.querySelector('.waitlist__status');
+  delete status.dataset.message;
+  status.textContent = '';
+  form.elements.EMAIL.removeAttribute('aria-invalid');
+}
+
+/* Brevo answers {"success": true}, or status 400 with errors.EMAIL when it rejects the address.
+   locale is a field Brevo's form expects. It is always "de": the visitor's language choice is never sent. */
+async function sendToWaitlist(form) {
   const data = new FormData(form);
-  data.append('locale', lang);
+  data.append('locale', 'de');
   data.append('html_type', 'simple');
   const response = await fetch(form.action, { method: 'POST', body: data, credentials: 'omit' });
   const answer = await response.json();
@@ -449,24 +486,33 @@ async function sendToWaitlist() {
   return answer.errors?.EMAIL ? 'waitlistInvalid' : 'waitlistFailed';
 }
 
-if (form) {
+document.querySelectorAll('.waitlist').forEach((form) => {
+  const field = form.elements.EMAIL;
   let sending = false;
+  field.addEventListener('input', () => {
+    if (!sending) clearWaitlistMessage(form);
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (sending) return;
     sending = true;
-    showWaitlistMessage('waitlistSending');
+    clearWaitlistMessage(form);
+    showWaitlistMessage(form, 'waitlistSending');
     let result = 'waitlistFailed';
     try {
-      result = await sendToWaitlist();
+      result = await sendToWaitlist(form);
     } catch {
       // Offline or blocked: keep the "didn't work" message.
     }
     if (result === 'waitlistDone') form.reset();
-    showWaitlistMessage(result);
+    if (result === 'waitlistInvalid') {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+    showWaitlistMessage(form, result);
     sending = false;
   });
-}
+});
 
 /* ---------- Start ---------- */
 
